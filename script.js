@@ -7,7 +7,7 @@ const CONFIG = {
   tagline: "Tech, desk setups & honest product reviews.",
   bio: "I'm a tech creator who gets a little too excited about desk setups and gadgets. On Instagram I share setup tours, product reviews and the gear I actually use, no fluff, just honest takes.",
   email: "gk722133@gmail.com",          // <-- your Gmail
-  formEndpoint: "",                       // <-- paste Formspree link here (see guide). Leave empty = opens email app instead
+  formEndpoint: "https://api.web3forms.com/submit", // <-- Web3Forms endpoint
   skills: ["Desk Setups", "Product Reviews", "Tech", "Reels"],
   links: [
     { label: "Instagram", sub: "Setup tours, product reviews & daily tech", handle: "@xaurav.pc", url: "https://www.instagram.com/xaurav.pc/", icon: "instagram" },
@@ -93,23 +93,35 @@ CONFIG.links.forEach((l,i)=>{
 /* ---- collab form ---- */
 $("collabForm").addEventListener("submit", async e=>{
   e.preventDefault();
-  const f=e.target, msg=$("formMsg");
-  if(f._gotcha.value) return; // bot
-  if(!f.name.value.trim()||!f.email.value.trim()||!f.message.value.trim()){
+  const f=e.target, msg=$("formMsg"), btn=f.querySelector("button[type='submit']");
+  if(f.botcheck && f.botcheck.checked) return; // bot
+  const name=f.name.value.trim(), email=f.email.value.trim(), message=f.message.value.trim();
+  if(!name||!email||!message){
     msg.textContent="please fill in name, email and message 🙏"; return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    msg.textContent="please enter a valid email address 🙏"; return;
   }
   const data = new FormData(f);
   if(CONFIG.formEndpoint){
     msg.textContent="sending…";
+    if(btn) btn.disabled=true;
     try{
       const r = await fetch(CONFIG.formEndpoint,{method:"POST",body:data,headers:{Accept:"application/json"}});
-      if(r.ok){ f.reset(); msg.textContent="sent! i'll get back to you soon ✨"; }
-      else throw 0;
-    }catch(_){ msg.textContent="oops, something broke — email me directly below 👇"; }
+      const res = await r.json().catch(()=>null);
+      if(r.ok && (!res || res.success !== false)){
+        f.reset();
+        msg.textContent="sent! i'll get back to you soon ✨";
+      } else throw 0;
+    }catch(_){
+      msg.textContent="oops, something broke — email me directly below 👇";
+    }finally{
+      if(btn) btn.disabled=false;
+    }
   } else {
-    // fallback until you add a Formspree link: opens the visitor's email app
-    const body = `Name: ${f.name.value}\nBrand: ${f.brand.value}\nEmail: ${f.email.value}\nNeed: ${f.type.value}\n\n${f.message.value}`;
-    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Collab enquiry from "+f.name.value)}&body=${encodeURIComponent(body)}`;
+    // fallback if formEndpoint is empty: opens the visitor's email app
+    const body = `Name: ${name}\nBrand: ${f.brand.value}\nEmail: ${email}\nNeed: ${f.type.value}\n\n${message}`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Collab enquiry from "+name)}&body=${encodeURIComponent(body)}`;
     msg.textContent="opening your email app…";
   }
 });

@@ -78,7 +78,9 @@
     <p class="sec-sub hand">got a project or a brand deal? tell me about it 👇</p>
 
     <div class="form-wrap">
-      <form id="collabForm" novalidate>
+      <form id="collabForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="c5eec8cf-5645-40a4-b94a-885cec66f6d5">
+        <input type="hidden" name="subject" value="New Brand & Collab Enquiry — xaurav.pc">
         <div class="row">
           <div><label class="mono" for="f-name">Your name</label><input id="f-name" name="name" required placeholder="Jane Doe"></div>
           <div><label class="mono" for="f-brand">Brand / Channel</label><input id="f-brand" name="brand" placeholder="Acme Inc."></div>
@@ -95,7 +97,7 @@
         </div>
         <label class="mono" for="f-msg">Tell me more</label>
         <textarea id="f-msg" name="message" required placeholder="Project details, timeline, budget, links…"></textarea>
-        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
         <button class="cta submit" type="submit"><b></b> Send message</button>
         <div id="formMsg"></div>
       </form>

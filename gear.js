@@ -20,7 +20,7 @@ const GEAR_LIST = [
 const NAV_SOCIALS = [
   { label: "Instagram", url: "https://www.instagram.com/xaurav.pc/", icon: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.500-3.200a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg>' },
   { label: "YouTube",   url: "https://www.youtube.com/@Xaurav.pc09", icon: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 5h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm6 3.500v7l6-3.500-6-3.500z"/></svg>' },
-  { label: "Free Wallpapers", url: "https://free-wallpaper-vault-xauravpc.gk722133.workers.dev", icon: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v9l4-4 4 4 3-3 5 5V5H4zm11 1.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z"/></svg>' }
+  { label: "Free Wallpapers", url: "https://xauravwallpaper.vercel.app/", icon: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v9l4-4 4 4 3-3 5 5V5H4zm11 1.500a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z"/></svg>' }
 ];
 
 document.getElementById("year").textContent = new Date().getFullYear();

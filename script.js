@@ -12,7 +12,7 @@ const CONFIG = {
   links: [
     { label: "Instagram", sub: "Setup tours, product reviews & daily tech", handle: "@xaurav.pc", url: "https://www.instagram.com/xaurav.pc/", icon: "instagram" },
     { label: "YouTube",   sub: "Longer reviews & full setup breakdowns",   handle: "@Xaurav.pc09", url: "https://www.youtube.com/@Xaurav.pc09",  icon: "youtube" },
-    { label: "Free Wallpapers", sub: "Free desktop & phone wallpapers, download anytime", handle: "Free download", url: "https://free-wallpaper-vault-xauravpc.gk722133.workers.dev",        icon: "image" },
+    { label: "Free Wallpapers", sub: "Free desktop & phone wallpapers, download anytime", handle: "Free download", url: "https://xauravwallpaper.vercel.app/",        icon: "image" },
     { label: "My Gear List", sub: "Everything in my setup, with links",        handle: "Shop my setup", url: "gear.html", icon: "globe" },
     { label: "Email me",  sub: "For collaborations & business enquiries", handle: "gk722133@gmail.com",   url: "mailto:gk722133@gmail.com",     icon: "mail" }
   ]
